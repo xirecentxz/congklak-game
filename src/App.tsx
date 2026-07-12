@@ -81,10 +81,12 @@ export default function App() {
     if (state.board[pit] === 0) return;
     if (state.mode === 'pve' && state.currentPlayer === state.aiPlayer) return;
 
+    const player = state.currentPlayer;
     sound.click();
+    // Kunci input sebentar biar tidak double-click, lalu terapkan langkah
     setAnimating(true);
     window.setTimeout(() => {
-      makeMove(pit, state.currentPlayer);
+      makeMove(pit, player);
       setAnimating(false);
     }, 300);
   }

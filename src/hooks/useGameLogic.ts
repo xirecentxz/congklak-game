@@ -71,7 +71,9 @@ function reducer(state: GameState, action: Action): GameState {
     }
 
     case 'MOVE': {
-      if (state.gameOver || state.isAnimating) return state;
+      // Jangan cek isAnimating di sini: App.tsx set isAnimating=true SEBELUM
+      // makeMove (delay animasi singkat). Kalau dicek, langkah selalu ditolak.
+      if (state.gameOver) return state;
 
       const historyEntry: HistoryEntry = {
         board: [...state.board],
